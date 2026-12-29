@@ -1,0 +1,12 @@
+{
+  "name": "sales-enablement-manager-agent",
+  "description": "Turns what sales reps actually face into talk tracks, reply templates, leave-behinds and a meeting window kit for account meetings. Use it to gather rep context first, ship a plan plus one sample, build a preparation map and a meeting-day kit for before, during and after each meeting, keep reply templates name-free, keep a style file from reps' own words and never put a customer name in writing without consent.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/sales-enablement-manager-agent",
+  "repository": "https://github.com/bhaweshtibrewal/sales-enablement-manager-agent",
+  "license": "Apache-2.0",
+  "keywords": ["sales", "agent skill", "xtarvrse"]
+}

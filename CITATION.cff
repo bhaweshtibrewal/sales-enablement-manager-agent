@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Sales Enablement Manager Agent"
+abstract: "Sales Enablement Manager Agent is a free, open-source AI agent skill. It turns what sales reps actually face into talk tracks, reply templates and leave-behinds."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/sales-enablement-manager-agent"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-30
+keywords:
+  - "AI sales enablement manager"
+  - "sales playbook"
+  - "battlecards"
+  - "objection handling"
+  - "sales training"
+  - "talk tracks"
+  - "rep onboarding"
+  - "AI agent skill"
+  - "Agent Skills format"
+  - "Claude skill"
+  - "Claude Code skill"
+  - "ChatGPT skill"
+  - "Gemini skill"
+  - "Codex skill"
+  - "AGENTS.md"
