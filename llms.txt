@@ -5,7 +5,7 @@
 Sales Enablement Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/sales-enablement-manager-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -19,6 +19,13 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [README](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
 - [SKILL.md](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/skills/sales-enablement-manager-agent/SKILL.md): the full workflow in Agent Skills format
 - [AGENTS.md](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [leave-behind-template.md](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/skills/sales-enablement-manager-agent/references/leave-behind-template.md): reference the skill loads on demand
+- [meeting-window.md](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/skills/sales-enablement-manager-agent/references/meeting-window.md): reference the skill loads on demand
+- [rep-interview.md](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/skills/sales-enablement-manager-agent/references/rep-interview.md): reference the skill loads on demand
+- [reply-template-library.md](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/skills/sales-enablement-manager-agent/references/reply-template-library.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/skills/sales-enablement-manager-agent/references/worked-example.md): reference the skill loads on demand
+- [count_questions.py](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/skills/sales-enablement-manager-agent/scripts/count_questions.py): standard-library script the skill runs
+- [name_guard.py](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/skills/sales-enablement-manager-agent/scripts/name_guard.py): standard-library script the skill runs
 
 ## Install
 

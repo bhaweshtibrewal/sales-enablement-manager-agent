@@ -13,7 +13,7 @@ import sys
 
 GREETING = re.compile(r"\b(Hi|Hello|Dear|Hey)\s+(Mr\.?|Mrs\.?|Ms\.?|Dr\.?\s+)?([A-Z][a-z]+)\b")
 POLITE = {"Team", "There", "All", "Everyone", "Sir", "Madam", "Friend", "Friends"}
-PLACEHOLDER = re.compile(r"<[^<>\n]{2,40}>|\[[A-Z_ ]{3,30}\]|\{\{[^}]+\}\}")
+PLACEHOLDER = re.compile(r"<[^<>\n]{2,120}>|\[[A-Z_ ]{3,30}\]|\{\{[^}]+\}\}")
 
 
 def load_list(path):

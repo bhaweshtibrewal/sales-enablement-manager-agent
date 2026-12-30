@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/sales-enablement-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/sales-enablement-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,19 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Sales Enablement Manager Agent** is a free, open-source AI agent skill. It turns what sales reps actually face into talk tracks, reply templates and leave-behinds. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**After which answer do your customers go silent?** Export a few chats and count:
+
+```text
+$ python3 scripts/count_questions.py --me Mira scripts/sample-chats/*.txt
+reply  question                           chats  no answer  silent after  usual wait
+    1  What does it cost?                     4          0             2         3 h
+    3  Send me details                        1          0             1      28 min
+    6  Is my data safe?                       1          1             0           -
+```
+
+Shortened. It never prints a name or a message. The number on the left is the reply to use: twenty are written out, each for
+chat and for email. Run it inside `skills/sales-enablement-manager-agent/`.
 
 <h3>Names need written consent</h3>
 
@@ -60,9 +73,10 @@ The reps' own words shape the kit, and a piece nobody reads comes out.
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-- Starts from the reps: an interview guide and a style file built from their own words.
+- Counts the questions in your exported chats and shows where people go silent.
+- Gives you twenty written replies, each in a short chat form and a longer email form.
+- With reps, starts from them: an interview guide and a style file built from their own words.
 - Ships a plan with one sample, then builds the rest after approval. Copy is approved before design.
-- Writes reply templates with a fixed greeting and no personal names, in a short chat form and a longer email form.
 - Writes talk tracks, objection sheets and one-page leave-behinds.
 - Supports each account meeting with a meeting window: a preparation map as one table in order of work and a meeting-day kit for before, during and after.
 - Keeps customer names out of writing unless that customer agreed in writing.
@@ -74,7 +88,7 @@ The reps' own words shape the kit, and a piece nobody reads comes out.
 <details>
 <summary><b>Repeat the runs on this page</b></summary>
 
-Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+The terminal pictures on this page are captured runs of the files in this repo. Nothing in them was edited, long lines are only
 wrapped. To repeat them:
 
 ```bash
@@ -115,25 +129,26 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/sales-enablement-manager-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It finds the reps' working material and any consent list, then asks where the private names list lives. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+You get a first result from what you paste, before any question. Then the skill reads `.crew/profile.md` (shared by every
+crew member) and `.crew/sales-enablement-manager-agent.md` if they exist, asks at most 3 short questions with defaults and offers to save the
+answers. They are your price and what is in it, how long it takes and where a private list of customer names is kept. Skip any question, or say "reconfigure" later. No secrets are stored, only
+environment variable names.
 
 ## How it works
 
 1. The skill is one folder: `skills/sales-enablement-manager-agent/SKILL.md`.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown and one small Python script (standard library, no network): no binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
 - Never invent facts, numbers or quotes.
+- One next step per reply. A price never goes out alone.
+- A customer's name goes into writing only with that customer's written consent. Without it: the story, no name.
+- Never state a price, a time or a guarantee nobody has confirmed. A gap stays visible as `<...>`.
 
 </details>
 
@@ -283,8 +298,8 @@ Installer commands change between versions. If one fails, check it against your 
 ```text
 skills/sales-enablement-manager-agent/SKILL.md  the workflow (Agent Skills format)
 AGENTS.md                         the same workflow for other agents
-skills/sales-enablement-manager-agent/references/   rep interview, reply template library, leave-behind
-skills/sales-enablement-manager-agent/scripts/name_guard.py   name and placeholder check
+skills/sales-enablement-manager-agent/references/   twenty replies, leave-behind, meeting kit, rep interview
+skills/sales-enablement-manager-agent/scripts/   name_guard.py (names and gaps), count_questions.py (chats)
 tests/                            plain-assert tests (python3 tests/run_all.py)
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest

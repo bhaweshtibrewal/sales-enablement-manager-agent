@@ -2,6 +2,16 @@
 
 All notable changes to Sales Enablement Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `references/reply-template-library.md` has twenty written replies, each for chat and for email. Before, it held two
+  unfinished rows.
+- New: `scripts/count_questions.py` reads exported chats and shows which questions come up, how long people wait and after
+  which answer they go silent. It prints no names and no messages. Tests included.
+- Fixed: `scripts/name_guard.py` missed gaps longer than 40 characters.
+- Changed: a founder who sells alone is the default. Reps, field tests and the meeting kit are there when you have them.
+- `SKILL.md` is shorter and gives a first result before it asks anything.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

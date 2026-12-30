@@ -27,3 +27,11 @@ def test_personal_greeting_and_polite_greeting():
 def test_placeholders():
     hits = ng.scan("It takes <confirmed time>. Call [REP NAME].", [])
     assert len(hits) == 2
+
+
+def test_every_gap_in_the_reply_library_is_found():
+    text = (P.parents[1] / "references/reply-template-library.md").read_text(encoding="utf-8")
+    replies = [l for l in text.splitlines() if l.startswith(("- **Chat:**", "- **Email:**"))]
+    assert len(replies) == 40
+    for line in replies:
+        assert len([m for _, m in ng.scan(line, []) if "placeholder" in m]) == line.count("<"), line
