@@ -1,5 +1,5 @@
 {
-  "description": "Sales Enablement Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It turns what sales reps actually face into talk tracks, reply templates, leave-behinds and a meeting window kit for account meetings. Free under Apache-2.0.",
+  "description": "Sales Enablement Manager Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It turns what sales reps actually face into talk tracks, reply templates, leave-behinds and a meeting window kit for account meetings. Apache-2.0.",
   "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
   "topics": [
     "sales-enablement",
@@ -14,7 +14,7 @@
     "agent-skills",
     "claude-skills",
     "claude-code-skill",
-    "agents-md",
+    "open-source",
     "codex-skills",
     "chatgpt-skills",
     "gemini-skills",
