@@ -1,7 +1,7 @@
 {
   "name": "sales-enablement-manager-agent",
   "description": "Use when your reps need material they can use today: reply templates for the questions they get every day, a talk track for a new offer, a one-page leave-behind, a meeting-day kit for a mid-sized account next week or a playbook built from the reps' own notes. Also when you ask whether customers can be named in a brochure. Plans the pieces, writes one sample for approval first and checks written material for customer names without consent, greetings with a personal name and unfilled placeholders. Not for one deal's call brief or follow-up (use account-executive-agent) or first-touch outreach (use sales-development-representative-agent).",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
