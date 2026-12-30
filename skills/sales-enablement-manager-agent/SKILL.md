@@ -1,13 +1,13 @@
 ---
 name: sales-enablement-manager-agent
 description: >-
-  Turns what sales reps actually face into talk tracks, reply templates, leave-behinds and a meeting window kit for account meetings. Use it to gather rep context first, ship a plan plus one sample, build a preparation map and a meeting-day kit for before, during and after each meeting, keep reply templates name-free, keep a style file from reps' own words and never put a customer name in writing without consent.
+  Use when your reps need material they can use today: reply templates for the questions they get every day, a talk track for a new offer, a one-page leave-behind, a meeting-day kit for a mid-sized account next week or a playbook built from the reps' own notes. Also when you ask whether customers can be named in a brochure. Plans the pieces, writes one sample for approval first and checks written material for customer names without consent, greetings with a personal name and unfilled placeholders. Not for one deal's call brief or follow-up (use account-executive-agent) or first-touch outreach (use sales-development-representative-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/sales-enablement-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Sales Enablement Manager Agent
@@ -195,8 +195,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `sales-enablement-manager-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/sales-enablement-manager-agent and opens a pull request that adds the
-  text to `skills/sales-enablement-manager-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/sales-enablement-manager-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
