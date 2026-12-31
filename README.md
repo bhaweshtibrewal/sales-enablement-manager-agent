@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Sales Enablement Manager Agent: Turns what sales reps actually face into talk tracks, reply templates and leave-behinds. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Sales Enablement Manager Agent: See after which answer your customers go silent and send a better one. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Sales Enablement Manager Agent: AI agent skill
 
-<h3>Catch the customer name you have no consent to print before the brochure goes out.</h3>
+<h3>See after which answer your customers go silent and send a better one.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of name_guard.py: a leave-behind is flagged for a customer name without consent, a personal greeting and two placeholders." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of count_questions.py on five invented chats: which questions come up, how long people wait and where they go silent." width="100%"></picture></p>
 
 </div>
 
@@ -23,19 +23,19 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>Names need written consent</h3>
+<h3>Twenty replies, each for chat and email</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Names need written consent: a captured run" width="470">
+<img align="right" src="assets/row-1.svg" alt="Twenty replies, each for chat and email: quoted from the worked example" width="470">
 
-A customer name in sales material is flagged until you list the written consent for it.
+A price alone ends a conversation, so each reply asks one thing back.
 
 <br clear="all">
 
-<h3>No placeholder reaches a buyer</h3>
+<h3>No name without written consent</h3>
 
-<img align="right" src="assets/row-2.svg" alt="No placeholder reaches a buyer: a captured run" width="470">
+<img align="right" src="assets/row-2.svg" alt="No name without written consent: a captured run" width="470">
 
-Leftover brackets and a greeting with one person's name are caught before the page is sent.
+A customer name or a leftover bracket in sales material is caught before it goes out.
 
 <br clear="all">
 
@@ -44,14 +44,6 @@ Leftover brackets and a greeting with one person's name are caught before the pa
 <img align="right" src="assets/row-3.svg" alt="One sample before the whole set: quoted from the worked example" width="470">
 
 It plans five pieces and writes the first for approval before it makes the rest.
-
-<br clear="all">
-
-<h3>Reps can cut what they will not use</h3>
-
-<img align="right" src="assets/row-4.svg" alt="Reps can cut what they will not use: quoted from the worked example" width="470">
-
-The reps' own words shape the kit, and a piece nobody reads comes out.
 
 <br clear="all">
 
@@ -88,14 +80,15 @@ chat and for email. Run it inside `skills/sales-enablement-manager-agent/`.
 <details>
 <summary><b>Repeat the runs on this page</b></summary>
 
-The terminal pictures on this page are captured runs of the files in this repo. Nothing in them was edited, long lines are only
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
 wrapped. To repeat them:
 
 ```bash
 git clone https://github.com/bhaweshtibrewal/sales-enablement-manager-agent
-cd sales-enablement-manager-agent/examples
-python3 ../skills/sales-enablement-manager-agent/scripts/name_guard.py --names customers.txt leave-behind.md
-python3 ../skills/sales-enablement-manager-agent/scripts/name_guard.py --names customers.txt --consent consented.txt leave-behind.md
+cd sales-enablement-manager-agent/skills/sales-enablement-manager-agent
+python3 scripts/count_questions.py --me Mira scripts/sample-chats/*.txt
+cd "$(git rev-parse --show-toplevel)/examples"
+python3 ../skills/sales-enablement-manager-agent/scripts/name_guard.py --names customers.txt leave-behind.md | grep -E "consent|placeholder"
 ```
 
 </details>
