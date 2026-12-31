@@ -19,22 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Sales Enablement Manager Agent** is a free, open-source AI agent skill. It turns what sales reps actually face into talk tracks, reply templates and leave-behinds. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Sales Enablement Manager Agent** is a free, open-source AI agent skill. It counts which questions come up in your exported chats and after which answer customers go silent, with twenty replies written out. It also turns what sales reps actually face into talk tracks, reply templates and leave-behinds. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-**After which answer do your customers go silent?** Export a few chats and count:
-
-```text
-$ python3 scripts/count_questions.py --me Mira scripts/sample-chats/*.txt
-reply  question                           chats  no answer  silent after  usual wait
-    1  What does it cost?                     4          0             2         3 h
-    3  Send me details                        1          0             1      28 min
-    6  Is my data safe?                       1          1             0           -
-```
-
-Shortened. It never prints a name or a message. The number on the left is the reply to use: twenty are written out, each for
-chat and for email. Run it inside `skills/sales-enablement-manager-agent/`.
 
 <h3>Names need written consent</h3>
 
@@ -72,6 +59,19 @@ The reps' own words shape the kit, and a piece nobody reads comes out.
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+**After which answer do your customers go silent?** Export a few chats and count:
+
+```text
+$ python3 scripts/count_questions.py --me Mira scripts/sample-chats/*.txt
+reply  question                           chats  no answer  silent after  usual wait
+    1  What does it cost?                     4          0             2         3 h
+    3  Send me details                        1          0             1      28 min
+    6  Is my data safe?                       1          1             0           -
+```
+
+Shortened. It never prints a name or a message. The number on the left is the reply to use: twenty are written out, each for
+chat and for email. Run it inside `skills/sales-enablement-manager-agent/`.
 
 - Counts the questions in your exported chats and shows where people go silent.
 - Gives you twenty written replies, each in a short chat form and a longer email form.
@@ -219,7 +219,7 @@ Helper scripts run only where the agent can run code. The Gemini app and the Cla
 
 ### What is Sales Enablement Manager Agent?
 
-Sales Enablement Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It turns what sales reps actually face into talk tracks, reply templates and leave-behinds.
+Sales Enablement Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It counts which questions come up in your exported chats and after which answer customers go silent, with twenty replies written out. It also turns what sales reps actually face into talk tracks, reply templates and leave-behinds.
 
 ### Is Sales Enablement Manager Agent a Claude skill?
 
