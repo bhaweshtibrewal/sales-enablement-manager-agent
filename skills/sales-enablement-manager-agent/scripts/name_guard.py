@@ -5,38 +5,55 @@ usage: name_guard.py --names customers.txt [--consent consented.txt] FILE [FILE 
 
 customers.txt: one customer or person name per line (keep it private, out of version control).
 consented.txt: names with written consent for written use.
-Also flags greetings with a personal name and unfilled placeholders. Exit 1 when anything is found.
+Also flags greetings with a personal name and unfilled placeholders.
+It does not see a nickname, a misspelt name or a name inside a picture.
+Exit 0: every file was read and nothing found. Exit 1: something was found. Exit 2: nothing could be checked.
 """
 import pathlib
 import re
 import sys
 
 GREETING = re.compile(r"\b(Hi|Hello|Dear|Hey)\s+(Mr\.?|Mrs\.?|Ms\.?|Dr\.?\s+)?([A-Z][a-z]+)\b")
-POLITE = {"Team", "There", "All", "Everyone", "Sir", "Madam", "Friend", "Friends"}
+POLITE = {"Team", "There", "All", "Everyone", "Sir", "Madam", "Friend", "Friends", "World"}
+HEADER = {"name", "names", "customer", "customers", "company"}
 PLACEHOLDER = re.compile(r"<[^<>\n]{2,120}>|\[[A-Z_ ]{3,30}\]|\{\{[^}]+\}\}")
 
 
 def load_list(path):
     if not path:
         return []
-    return [l.strip() for l in pathlib.Path(path).read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+    lines = [l.strip().strip('"').strip() for l in read(path).splitlines()]
+    lines = [l for l in lines if l and not l.startswith("#")]
+    return lines[1:] if lines and lines[0].lower() in HEADER else lines
+
+
+def read(path):
+    """The text of a file, with or without the byte order mark a spreadsheet adds. Stops when it cannot be read."""
+    try:
+        raw = pathlib.Path(path).read_bytes()
+        return raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"name_guard: cannot read {path} ({e.__class__.__name__}). Nothing was checked", file=sys.stderr)
+        raise SystemExit(2)
 
 
 def scan(text, names, consented=()):
     ok = {c.lower() for c in consented}
     hits = []
-    for i, line in enumerate(text.splitlines(), 1):
-        for n in names:
-            if n.lower() in ok:
-                continue
-            if re.search(r"(?<![\w])" + re.escape(n) + r"(?![\w])", line, re.I):
-                hits.append((i, f"customer or person name without written consent: {n}"))
+    for n in names:
+        if n.lower() in ok:
+            continue
+        # A name may wrap over a line, so the space in it matches a line break too.
+        words = r"\s+".join(re.escape(w) for w in n.split())
+        lines = {text.count("\n", 0, m.start()) + 1 for m in re.finditer(r"(?<!\w)" + words + r"(?!\w)", text, re.I)}
+        hits += [(i, f"customer or person name without written consent: {n}") for i in lines]
+    for i, line in enumerate(text.split("\n"), 1):
         m = GREETING.search(line)
         if m and m.group(3) not in POLITE:
             hits.append((i, f"greeting uses a personal name: {m.group(0)}"))
         for p in PLACEHOLDER.findall(line):
             hits.append((i, f"unfilled placeholder: {p}"))
-    return hits
+    return sorted(hits)
 
 
 # Self-setup: project facts from .crew/ (a flag you type wins, then the saved key, then the built-in default).
@@ -99,12 +116,19 @@ def main(argv):
     if "--consent" in argv:
         skip |= {argv.index("--consent"), argv.index("--consent") + 1}
     files = [a for i, a in enumerate(argv) if i not in skip]
+    if not names:
+        print("name_guard: the names list is empty, so nothing was checked", file=sys.stderr)
+        return 2
+    if not files:
+        print("name_guard: no file to check was given, so nothing was checked", file=sys.stderr)
+        return 2
+    texts = [(f, read(f)) for f in files]
     total = 0
-    for f in files:
-        for line, msg in scan(pathlib.Path(f).read_text(encoding="utf-8"), names, consented):
+    for f, text in texts:
+        for line, msg in scan(text, names, consented):
             total += 1
             print(f"{f}:{line}: {msg}")
-    print(f"name_guard: {total} finding(s)")
+    print(f"name_guard: {total} finding(s), {len(files)} file{'s' if len(files) != 1 else ''} read, {len(names)} name{'s' if len(names) != 1 else ''} looked for")
     return 1 if total else 0
 
 

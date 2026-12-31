@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/sales-enablement-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Sales Enablement Manager Agent

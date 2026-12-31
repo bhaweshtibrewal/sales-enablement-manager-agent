@@ -87,7 +87,8 @@ def order_of(chats, given):
     found = "dmy" if day_first else "mdy" if month_first else None
     if given and found and given != found:
         raise BadInput(f"--dates {given} does not fit: these chats are {found}")
-    if parts and not (given or found):
+    # 12/12/2026 is the same day in both orders, so it decides nothing and it is not unclear either.
+    if any(p[0] != p[1] for p in parts) and not (given or found):
         raise BadInput("the dates can be read two ways. Run again with --dates dmy or --dates mdy")
     return given or found
 

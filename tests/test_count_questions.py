@@ -89,3 +89,11 @@ def test_own_words_and_discount_is_not_counted_as_price():
 def test_a_question_nobody_expected_is_pointed_at():
     rc, out, _ = run("31/12/2026, 09:00 - A: do you like blue?\n31/12/2026, 09:30 - Mira: yes\n")
     assert rc == 0 and "chat 1 line 1" in out and "blue" not in out
+
+
+def test_a_day_that_is_the_same_both_ways_is_not_unclear():
+    rc, out, err = run("12/12/2026, 10:00 - Zelda: How much is it?\n12/12/2026, 10:30 - Mira: It is 40.\n")
+    assert rc == 0 and "unclear" not in err and row(out, "What does it cost?")[3:] == ["30", "min"]
+    # one unclear date in the file still stops the run
+    rc, _, err = run("12/12/2026, 10:00 - Zelda: How much is it?\n03/04/2027, 10:30 - Mira: It is 40.\n")
+    assert rc == 1 and "--dates dmy" in err

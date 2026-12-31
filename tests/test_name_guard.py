@@ -35,3 +35,38 @@ def test_every_gap_in_the_reply_library_is_found():
     assert len(replies) == 40
     for line in replies:
         assert len([m for _, m in ng.scan(line, []) if "placeholder" in m]) == line.count("<"), line
+
+
+def cli(names, text, *more, raw=None):
+    import contextlib, io, tempfile
+    out = io.StringIO()
+    with tempfile.TemporaryDirectory() as tmp:
+        n, f = pathlib.Path(tmp, "n.txt"), pathlib.Path(tmp, "page.md")
+        n.write_bytes(raw if raw is not None else names.encode())
+        f.write_text(text, encoding="utf-8")
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            try:
+                rc = ng.main(["--names", str(n), *([str(f)] if text else []), *[m.replace("TMP", tmp) for m in more]])
+            except SystemExit as e:
+                rc = e.code
+    return rc, out.getvalue()
+
+
+def test_a_list_saved_by_excel_and_a_name_over_two_lines():
+    text = "We built it for Big Corp.\nThanks to Kim\nLee for the idea.\n"
+    for raw in ("\ufeffBig Corp\r\nKim Lee\r\n".encode("utf-8"), "Big Corp\r\nKim Lee\r\n".encode("utf-16")):
+        rc, out = cli("", text, raw=raw)
+        assert rc == 1 and "2 finding(s)" in out and "page.md:2:" in out, out
+
+
+def test_nothing_checked_is_never_a_pass():
+    assert cli("Big Corp\n", "")[0] == 2
+    assert cli("", "Hello all")[0] == 2
+    assert cli("# only a comment\n", "Hello all")[0] == 2
+    assert cli("Big Corp\n", "Hello all", "TMP/not-there.md")[0] == 2
+    rc, out = cli("name\nBig Corp\n", "Your name goes here")
+    assert rc == 0 and "1 file read, 1 name" in out
+
+
+def test_hello_world_is_not_a_person():
+    assert ng.scan("Hello World", []) == []

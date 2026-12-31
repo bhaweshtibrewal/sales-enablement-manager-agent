@@ -2,6 +2,12 @@
 
 All notable changes to Sales Enablement Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- Fixed: `count_questions.py` stopped on a chat whose only dates were like 12/12/2026 and called them unclear. Day and month are the same there, so it reads them. 03/04/2026 still asks for `--dates`.
+- Fixed: `name_guard.py` missed the first name of a list saved by Excel and a name that wraps over two lines. If you relied on "0 finding(s)", run it again.
+- Fixed: `name_guard.py` said "0 finding(s)" when no file was given or the names list was empty. It now stops with exit code 2 and says how many files and names it checked. "Hello World" is no longer a person.
+
 ## v0.5.0
 
 - New: `references/reply-template-library.md` has twenty written replies, each for chat and for email. Before, it held two
