@@ -1,6 +1,6 @@
 # Sales Enablement Manager Agent
 
-> Sales Enablement Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It turns what sales reps actually face into talk tracks, reply templates, leave-behinds and a meeting window kit for account meetings. Free under Apache-2.0.
+> Sales Enablement Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See after which answer your customers go silent and send a better one. Writes one sample for approval first and checks written material for customer names without consent, greetings with a personal name and unfilled placeholders. Free under Apache-2.0.
 
 Sales Enablement Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/sales-enablement-manager-agent. Apache-2.0. See NOTICE.
