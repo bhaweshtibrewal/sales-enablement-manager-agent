@@ -2,6 +2,12 @@
 
 All notable changes to Sales Enablement Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+- The page has a new title: "Sales Enablement Manager: better answers to the questions buyers ask most". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.1
 
 - Fixed: `count_questions.py` stopped on a chat whose only dates were like 12/12/2026 and called them unclear. Day and month are the same there, so it reads them. 03/04/2026 still asks for `--dates`.
