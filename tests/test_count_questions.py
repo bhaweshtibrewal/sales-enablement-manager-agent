@@ -97,3 +97,11 @@ def test_a_day_that_is_the_same_both_ways_is_not_unclear():
     # one unclear date in the file still stops the run
     rc, _, err = run("12/12/2026, 10:00 - Zelda: How much is it?\n03/04/2027, 10:30 - Mira: It is 40.\n")
     assert rc == 1 and "--dates dmy" in err
+
+
+def test_a_phone_that_types_curly_apostrophes():
+    # iPhones write ’ and not ', so "What's included" was in none of the 20
+    rc, out, _ = run("31/12/2026, 09:00 - A: What’s included\n31/12/2026, 09:30 - Mira: all\n")
+    assert rc == 0 and row(out, "What exactly do I get?")[0] == "1", out
+    rc, out, _ = run("31/12/2026, 09:00 - A: c’est combien\n31/12/2026, 09:30 - Mira: 5\n", words="number,words\n1,c'est combien\n")
+    assert rc == 0 and row(out, "What does it cost?")[0] == "1", out

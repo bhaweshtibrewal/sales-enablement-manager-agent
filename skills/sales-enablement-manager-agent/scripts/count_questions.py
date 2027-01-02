@@ -43,7 +43,7 @@ QUESTIONS = {
     19: ("Can we talk?", r"call me|can (we|i|you) (talk|call|speak|meet)|(phone|video) call|your number|office address"),
     20: ("I have to ask somebody", r"(ask|check with|discuss with|talk to|speak to) my (boss|partner|wife|husband|manager|team|accountant|father|brother|colleague)"),
 }
-INVISIBLE = re.compile("[‎‏‪-‮﻿]")
+INVISIBLE = re.compile("[\u200e\u200f\u202a-\u202e\ufeff]")
 LINE = re.compile(r"^\[?(\d{1,4})[/.-](\d{1,2})[/.-](\d{2,4}),? (\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?(?: ?([AaPp])\.?[Mm]\.?)?\]?(?: -)? (.*)$")
 
 
@@ -114,7 +114,7 @@ def extra_words(path):
         raise BadInput(f"--words: missing column {missing[0]}")
     out = {}
     for i, r in enumerate(rows, 2):
-        n, words = (r["number"] or "").strip(), [w.strip() for w in (r["words"] or "").split("|") if w.strip()]
+        n, words = (r["number"] or "").strip(), [w.strip() for w in (r["words"] or "").replace("\u2019", "'").split("|") if w.strip()]
         if not n.isdigit() or int(n) not in QUESTIONS or not words:
             raise BadInput(f"--words line {i}: number must be 1 to 20 and words cannot be empty")
         out.setdefault(int(n), []).extend(re.escape(w) for w in words)
@@ -122,6 +122,7 @@ def extra_words(path):
 
 
 def matches(text, extra):
+    text = text.replace("\u2019", "'")  # a phone types the curly one
     hit = {n for n, (_, pat) in QUESTIONS.items() if re.search("|".join([pat] + extra.get(n, [])), text, re.I)}
     return hit - {1} if 2 in hit or 4 in hit else hit
 

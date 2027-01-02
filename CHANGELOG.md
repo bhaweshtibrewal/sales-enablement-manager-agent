@@ -2,6 +2,15 @@
 
 All notable changes to Sales Enablement Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.4
+
+Run the name check again on pages that passed before: it finds names now that it missed.
+
+- Fixed: `name_guard.py` missed a name that is written another way in the text: a curly apostrophe (O’Brien), an accent saved in two pieces, `&amp;` and `&nbsp;` in a web page, a hidden character inside the name and a name in _italics_.
+- Fixed: it looked at the first greeting of a line only. In a table with "Hello Team" in one column and "Hi Priya" in the next the second went through.
+- Fixed: a greeting with an accent (Hi André) or a capital in the middle (Hey McKenna) was not seen.
+- Fixed: `count_questions.py` did not know the curly apostrophe that phones type, so "What’s included" was in none of the twenty questions.
+
 ## v0.5.3
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

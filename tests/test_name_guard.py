@@ -70,3 +70,20 @@ def test_nothing_checked_is_never_a_pass():
 
 def test_hello_world_is_not_a_person():
     assert ng.scan("Hello World", []) == []
+
+
+# Sweep of 2 January 2027: names that went through without a word.
+def test_a_name_written_another_way_is_found():
+    for name, text in (("O'Brien", "Thanks to O’Brien."), ("O’Brien", "Thanks to O'Brien."), ("Harborlane", "It is _Harborlane_ again."),
+                       ("Müller Bau", "We know Müller Bau."), ("Smith & Sons", "Ask Smith &amp; Sons."), ("Kim Lee", "Ask Kim&nbsp;Lee."),
+                       ("Jean-Luc", "Ask Jean‑Luc."), ("Bluepine", "Ask Blue­pine.")):
+        assert len(ng.scan(text, [name])) == 1, (name, text)
+        assert ng.scan(text, [name], consented=[name]) == [], name
+    assert ng.scan("Harborlanes and XHarborlane", ["Harborlane"]) == []
+
+
+def test_every_greeting_of_a_line_is_looked_at():
+    for text in ('1,"Hello Team, thanks.","Hi Priya, thanks."', "Hi André, thanks.", "Dear Élodie,", "Hey McKenna,", "Dear Dr. Lee,", "Dear Mr. Lee,"):
+        assert len([m for _, m in ng.scan(text, []) if "greeting" in m]) == 1, text
+    for text in ("Hello Team", "Hi there", "Hello CEOs", "Hi FAQ", "hi Priya is no greeting of ours"):
+        assert ng.scan(text, []) == [], text

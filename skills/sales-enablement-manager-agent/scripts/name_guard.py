@@ -9,11 +9,13 @@ Also flags greetings with a personal name and unfilled placeholders.
 It does not see a nickname, a misspelt name or a name inside a picture.
 Exit 0: every file was read and nothing found. Exit 1: something was found. Exit 2: nothing could be checked.
 """
+import html
 import pathlib
 import re
 import sys
+import unicodedata
 
-GREETING = re.compile(r"\b(Hi|Hello|Dear|Hey)\s+(Mr\.?|Mrs\.?|Ms\.?|Dr\.?\s+)?([A-Z][a-z]+)\b")
+GREETING = re.compile(r"\b(Hi|Hello|Dear|Hey)\s+((?:Mr|Mrs|Ms|Dr)\b\.?\s+)?([^\W\d_]{2,})")
 POLITE = {"Team", "There", "All", "Everyone", "Sir", "Madam", "Friend", "Friends", "World"}
 HEADER = {"name", "names", "customer", "customers", "company"}
 PLACEHOLDER = re.compile(r"<[^<>\n]{2,120}>|\[[A-Z_ ]{3,30}\]|\{\{[^}]+\}\}")
@@ -37,20 +39,35 @@ def read(path):
         raise SystemExit(2)
 
 
+def same(text):
+    """One way to write it: straight apostrophe, plain hyphen, accents in one piece, no &amp; and no hidden characters."""
+    text = "\n".join(html.unescape(line).replace("\n", " ") for line in text.split("\n"))
+    text = re.sub("[\u00ad\u200b-\u200d\u2060\ufeff]", "", unicodedata.normalize("NFC", text))
+    return text.translate({0x2018: "'", 0x2019: "'", 0x02bc: "'", 0x2010: "-", 0x2011: "-"})
+
+
 def scan(text, names, consented=()):
-    ok = {c.lower() for c in consented}
+    ok = {same(c).lower() for c in consented}
+    alike = same(text)
     hits = []
     for n in names:
-        if n.lower() in ok:
+        if same(n).lower() in ok:
             continue
         # A name may wrap over a line, so the space in it matches a line break too.
-        words = r"\s+".join(re.escape(w) for w in n.split())
-        lines = {text.count("\n", 0, m.start()) + 1 for m in re.finditer(r"(?<!\w)" + words + r"(?!\w)", text, re.I)}
+        lines = set()
+        for t, name in ((text, n), (alike, same(n))):
+            words = r"\s+".join(re.escape(w) for w in name.split())
+            # An underscore is no letter: _Name_ is the name in italics.
+            at, line = 0, 1
+            for m in re.finditer(r"(?<![^\W_])" + words + r"(?![^\W_])", t, re.I) if words else ():
+                line, at = line + t.count("\n", at, m.start()), m.start()
+                lines.add(line)
         hits += [(i, f"customer or person name without written consent: {n}") for i in lines]
     for i, line in enumerate(text.split("\n"), 1):
-        m = GREETING.search(line)
-        if m and m.group(3) not in POLITE:
-            hits.append((i, f"greeting uses a personal name: {m.group(0)}"))
+        for m in GREETING.finditer(line):
+            who = m.group(3)
+            if who[0].isupper() and who[1].islower() and who not in POLITE:
+                hits.append((i, f"greeting uses a personal name: {m.group(0)}"))
         for p in PLACEHOLDER.findall(line):
             hits.append((i, f"unfilled placeholder: {p}"))
     return sorted(hits)
