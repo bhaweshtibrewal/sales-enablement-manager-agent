@@ -2,6 +2,10 @@
 
 All notable changes to Sales Enablement Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.5
+
+- Fixed: a saved answer from `.crew/` won over an option that you typed in its short form. Typing the start of an option now counts the same as typing it in full.
+
 ## v0.5.4
 
 Run the name check again on pages that passed before: it finds names now that it missed.
